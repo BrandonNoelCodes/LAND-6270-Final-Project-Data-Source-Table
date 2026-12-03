@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Sources Table</title>
+<style>
+/* VOICE: plain, tidy reference table for a StoryMap
+   IDEA: a well-set data appendix
+   PICTURE: the tables themselves
+   COLOUR and TYPE: white ground, dark ink, one blue for links; system sans
+   LAYOUT: two stacked tables, full width, stacked rows on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1d1f22,#eceef1);--muted:light-dark(#5b6168,#a5abb2);--rule:light-dark(#dfe2e6,#33373c);--head:light-dark(#f3f5f7,#202328);--link:light-dark(#0a5fb4,#7db7f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{padding:16px max(2vw,12px) 24px;max-width:1100px;margin:0 auto}
+h2{font-size:20px;line-height:1.2;margin:20px 0 10px}
+h2:first-child{margin-top:4px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{background:var(--head);font-weight:600;font-size:14px}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<h2>Layers Used</h2>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Source</th><th>Used in</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>Washington DC Boundary</td><td>Open Data DC (DC GIS)</td><td>All maps</td><td><a href="https://opendata.dc.gov/datasets/DCGIS::washington-dc-administrative-boundary" target="_blank" rel="noopener">Open Data DC</a></td></tr>
+<tr><td>Neighborhood Clusters</td><td>Open Data DC (DC GIS)</td><td>Map 2</td><td><a href="https://opendata.dc.gov/datasets/DCGIS::neighborhood-clusters" target="_blank" rel="noopener">Open Data DC</a></td></tr>
+<tr><td>Metro Stations Regional</td><td>Open Data DC (DC GIS)</td><td>Maps 2, 4 to 8</td><td><a href="https://opendata.dc.gov/datasets/DCGIS::metro-stations-regional" target="_blank" rel="noopener">Open Data DC</a></td></tr>
+<tr><td>Metro Lines Regional</td><td>Open Data DC (DC GIS)</td><td>Maps 2, 4 to 8</td><td><a href="https://opendata.dc.gov/datasets/DCGIS::metro-lines-regional" target="_blank" rel="noopener">Open Data DC</a></td></tr>
+<tr><td>Census Blocks and 2020 Population</td><td>IPUMS NHGIS</td><td>Maps 3, 6, 7, 8</td><td><a href="https://www.nhgis.org" target="_blank" rel="noopener">NHGIS</a></td></tr>
+<tr><td>U.S. State Boundaries</td><td>IPUMS NHGIS</td><td>Map 1</td><td><a href="https://www.nhgis.org" target="_blank" rel="noopener">NHGIS</a></td></tr>
+<tr><td>Equity Emphasis Areas (2022)</td><td>MWCOG / TPB</td><td>Maps 7, 8</td><td><a href="https://mwcog.org/transportation/planning-areas/fairness-and-accessibility/environmental-justice/equity-emphasis-areas" target="_blank" rel="noopener">MWCOG</a></td></tr>
+<tr><td>Sidewalks and Footpaths</td><td>OpenStreetMap contributors</td><td>Map 4</td><td><a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a></td></tr>
+<tr><td>Walking Network</td><td>Esri ArcGIS Online (Network Analyst)</td><td>Maps 4 to 7</td><td><a href="https://pro.arcgis.com/en/pro-app/help/analysis/networks/service-area-analysis-layer.htm" target="_blank" rel="noopener">Esri docs</a></td></tr>
+<tr><td>Basemap</td><td>Esri</td><td>All maps</td><td>ArcGIS Pro basemap gallery</td></tr>
+</tbody>
+</table>
+
+<h2>Layers I Created</h2>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Made from</th><th>Tool</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>WalkSheds_Network</td><td>Metro Stations + Esri walking network</td><td><b>Service Area</b> (Network Analyst)</td><td>Maps 4 to 7</td></tr>
+<tr><td>1/2 Mile Station Buffer</td><td>Metro Stations</td><td><b>Buffer</b></td><td>Map 5</td></tr>
+<tr><td>Lost Walkable Area</td><td>Buffer + WalkSheds_Network</td><td><b>Pairwise Erase</b></td><td>Map 5</td></tr>
+<tr><td>Blocks by Access Tier</td><td>Census Blocks + WalkSheds_Network</td><td><b>Select by Location</b></td><td>Map 6</td></tr>
+<tr><td>Access Gaps</td><td>Blocks by Access Tier + EEAs</td><td><b>Select by Attributes</b>, <b>Select by Location</b></td><td>Map 7</td></tr>
+<tr><td>EEAs by Block</td><td>EEA Tracts + Census Blocks</td><td><b>Pairwise Intersect</b></td><td>Map 8</td></tr>
+</tbody>
+</table>
+<p class="note">DC GIS layers are licensed CC BY 4.0. All layers were projected to NAD 1983 StatePlane Maryland (US Feet).</p>
+
+</div>
+</body>
+</html>
